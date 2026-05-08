@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Romeo Bradford Aduful — Image Specialist & AI Data Quality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f7f4ef;
+    --cream: #ede9e1;
+    --gold: #c9a84c;
+    --gold-light: #e8d49a;
+    --rust: #b05a2f;
+    --slate: #3d4a5c;
+    --muted: #7a7265;
+    --line: rgba(14,14,14,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(247,244,239,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    color: var(--rust);
+    font-size: 1.1em;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    margin-top: 2rem;
+    font-size: 1.05rem;
+    color: var(--slate);
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 40%, rgba(201,168,76,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 30% 80%, rgba(176,90,47,0.12) 0%, transparent 55%),
+      linear-gradient(135deg, var(--cream) 0%, #e0d8cc 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(14,14,14,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,14,14,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-float-text {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .hero-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    animation: fadeIn 1s 0.9s forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+  }
+
+  .hero-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-badge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 3px solid var(--gold);
+  }
+
+  .stat-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(247,244,239,0.1);
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 0.6s forwards;
+  }
+
+  .stat-item:nth-child(1) { animation-delay: 0.1s; }
+  .stat-item:nth-child(2) { animation-delay: 0.2s; }
+  .stat-item:nth-child(3) { animation-delay: 0.3s; }
+  .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,0.5);
+    margin-top: 0.4rem;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 7rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--cream);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-sidebar {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .about-role-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border: 1px solid var(--rust);
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .about-meta {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .about-meta-item {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+  }
+
+  .about-meta-key {
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+
+  .about-meta-val {
+    color: var(--ink);
+  }
+
+  .about-body p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--slate);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-body p:first-child::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--gold);
+    float: left;
+    line-height: 0.8;
+    margin-right: 0.1em;
+    margin-top: 0.1em;
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    background: var(--paper);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .skill-card {
+    background: var(--paper);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { background: var(--cream); }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    background: var(--cream);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--line);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    background: var(--cream);
+  }
+
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .exp-item:first-child { border-top: 1px solid var(--line); }
+
+  .exp-meta {
+    padding-top: 0.25rem;
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--rust);
+    margin-top: 0.3rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .exp-desc {
+    font-size: 1rem;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .exp-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .exp-highlight {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
+    padding: 0.25rem 0.7rem;
+  }
+
+  /* ── TOOLS ── */
+  #tools {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  #tools .section-title { color: var(--paper); }
+  #tools .section-line { background: rgba(247,244,239,0.15); }
+
+  .tools-marquee-wrap {
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .tools-marquee {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .tools-marquee-2 {
+    animation-direction: reverse;
+    animation-duration: 25s;
+  }
+
+  .tool-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.8rem;
+    border: 1px solid rgba(247,244,239,0.15);
+    margin-right: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,0.6);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .tool-pill:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .tool-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── EDUCATION ── */
+  #education {
+    background: var(--paper);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .edu-card {
+    background: var(--paper);
+    padding: 2.5rem;
+    transition: background 0.25s;
+  }
+
+  .edu-card:hover { background: var(--cream); }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-institution {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'HIRE ME';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(6rem, 18vw, 18rem);
+    color: rgba(247,244,239,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--paper);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: rgba(247,244,239,0.4);
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: rgba(247,244,239,0.7);
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(247,244,239,0.2);
+    padding-bottom: 0.2rem;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(247,244,239,0.08);
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(247,244,239,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    nav .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { height: 300px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 5rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-sidebar { position: static; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">R. Aduful</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Image Specialist · AI Data Quality · Accra, Ghana</p>
+    <h1 class="hero-name">Romeo<br/><em>Bradford</em><br/>Aduful</h1>
+    <p class="hero-title">Visual Intelligence for the Age of Generative AI</p>
+    <p class="hero-desc">
+      I help AI models see the world more precisely — annotating, evaluating, and refining visual outputs with a trained eye for composition, lighting, colour, and style.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">98%</div>
+      <div class="hero-badge-label">Annotation<br/>Accuracy</div>
+    </div>
+    <div class="hero-float-text">Image Specialist · xAI · Grok Visual Intelligence</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Peak Accuracy</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Years Remote</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">95%+</div>
+    <div class="stat-label">Quality Consistency</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Languages</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-sidebar reveal">
+      <span class="about-role-tag">Available Now</span>
+      <p class="about-headline">"Teaching machines to see — one carefully labelled image at a time."</p>
+      <div class="about-meta">
+        <div class="about-meta-item">
+          <span class="about-meta-key">Location</span>
+          <span class="about-meta-val">Accra, Ghana</span>
+        </div>
+        <div class="about-meta-item">
+          <span class="about-meta-key">Email</span>
+          <span class="about-meta-val">iceromeo35@gmail.com</span>
+        </div>
+        <div class="about-meta-item">
+          <span class="about-meta-key">Phone</span>
+          <span class="about-meta-val">+233 549 070 430</span>
+        </div>
+        <div class="about-meta-item">
+          <span class="about-meta-key">LinkedIn</span>
+          <span class="about-meta-val">romeo-aduful</span>
+        </div>
+        <div class="about-meta-item">
+          <span class="about-meta-key">Mode</span>
+          <span class="about-meta-val">Fully Remote</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-body reveal">
+      <p>
+        Detail is not just a professional habit for me — it is a disposition. Over more than five years of remote AI data work, I have built a reputation for precision that shows up in the numbers: 98% annotation accuracy at CloudFactory, 95%+ quality consistency at Centific, and a track record of meeting throughput targets without sacrificing the visual discrimination that makes annotations genuinely useful.
+      </p>
+      <p>
+        My interest in visual AI goes beyond labelling. I actively explore generative image platforms — Midjourney, Stable Diffusion, Flux — studying how prompt construction, model behaviour, and compositional language intersect. This hands-on experimentation has sharpened my ability to articulate what makes an AI image succeed or fail: not just technically, but aesthetically.
+      </p>
+      <p>
+        My academic background spans Information Technology and English & Linguistics — a combination that gives me both the analytical rigour to follow complex annotation guidelines and the written fluency to deliver clear, actionable feedback. I am at my best on high-stakes visual tasks that demand both sustained focus and genuine aesthetic judgment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Visual Analysis & Critique</div>
+      <p style="font-size:0.95rem;color:var(--muted);line-height:1.6;">Expert-level assessment of composition, lighting, colour theory, style, and visual storytelling in AI-generated and human-created imagery.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Composition</span>
+        <span class="skill-tag">Colour Theory</span>
+        <span class="skill-tag">Lighting</span>
+        <span class="skill-tag">Style Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">Generative AI Imaging</div>
+      <p style="font-size:0.95rem;color:var(--muted);line-height:1.6;">Hands-on experience generating, evaluating, and iterating on AI images. Deep familiarity with prompt engineering and model behaviour patterns.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Midjourney</span>
+        <span class="skill-tag">Stable Diffusion</span>
+        <span class="skill-tag">Flux</span>
+        <span class="skill-tag">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Data & Image Annotation</div>
+      <p style="font-size:0.95rem;color:var(--muted);line-height:1.6;">High-volume, high-precision annotation across image datasets for AI model training. Proven 98% accuracy benchmark with structured quality review.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Labelbox</span>
+        <span class="skill-tag">CVAT</span>
+        <span class="skill-tag">Image Labelling</span>
+        <span class="skill-tag">QA Workflows</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Written Feedback & Communication</div>
+      <p style="font-size:0.95rem;color:var(--muted);line-height:1.6;">Clear, precise articulation of visual quality issues and improvement direction — underpinned by a BA in English & Linguistics.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Feedback Writing</span>
+        <span class="skill-tag">Content Review</span>
+        <span class="skill-tag">Transcription</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌍</div>
+      <div class="skill-name">Multilingual Content Processing</div>
+      <p style="font-size:0.95rem;color:var(--muted);line-height:1.6;">Cross-cultural content review in English and Akan, with awareness of regional nuance. Proven 95%+ consistency in multilingual annotation sessions.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">English (Fluent)</span>
+        <span class="skill-tag">Akan (Native)</span>
+        <span class="skill-tag">French (Beginner)</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">Remote Work & Throughput</div>
+      <p style="font-size:0.95rem;color:var(--muted);line-height:1.6;">5+ years of fully remote AI data work. Consistent daily throughput achievement, self-managed timelines, and reliable performance across focus-intensive tasks.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Autonomous</span>
+        <span class="skill-tag">High Volume</span>
+        <span class="skill-tag">Deadline-Driven</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Jan 2026 – Present</div>
+        <div class="exp-company">Centific</div>
+        <div class="exp-type">Freelance · Remote</div>
+      </div>
+      <div>
+        <div class="exp-role">AI Models Quality Assurance Specialist</div>
+        <p class="exp-desc">Reviewing and assessing AI-generated content and model outputs — including visual media — for quality, accuracy, and guideline adherence. Providing detailed written feedback and applying critical analysis to iterative review workflows. Maintaining 95%+ quality consistency across high-volume content annotation sessions.</p>
+        <div class="exp-highlights">
+          <span class="exp-highlight">Visual QA</span>
+          <span class="exp-highlight">95%+ Quality</span>
+          <span class="exp-highlight">Feedback Writing</span>
+          <span class="exp-highlight">AI Output Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Jan – Apr 2026</div>
+        <div class="exp-company">Centific</div>
+        <div class="exp-type">Freelance · Remote</div>
+      </div>
+      <div>
+        <div class="exp-role">Transcription & Translation Specialist</div>
+        <p class="exp-desc">Processed high-volume multilingual and time-coded media content with 95%+ consistency across all quality checks. Demonstrated sustained visual focus during long-session content annotation tasks while meeting strict throughput targets.</p>
+        <div class="exp-highlights">
+          <span class="exp-highlight">Time-coded Media</span>
+          <span class="exp-highlight">Multilingual</span>
+          <span class="exp-highlight">95%+ Consistency</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">May 2022 – Mar 2026</div>
+        <div class="exp-company">Let's Verify / INFUSE</div>
+        <div class="exp-type">Full-time · Remote</div>
+      </div>
+      <div>
+        <div class="exp-role">Campaign Coordinator</div>
+        <p class="exp-desc">Coordinated digital workflows across distributed global teams. Improved communication turnaround time by ~25% through disciplined process structures. Maintained structured documentation across multi-region stakeholder engagements with culturally aware communication.</p>
+        <div class="exp-highlights">
+          <span class="exp-highlight">25% Turnaround Improvement</span>
+          <span class="exp-highlight">Global Teams</span>
+          <span class="exp-highlight">Process Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Apr – Dec 2021</div>
+        <div class="exp-company">CloudFactory</div>
+        <div class="exp-type">Contract · Remote</div>
+      </div>
+      <div>
+        <div class="exp-role">Data & Image Annotation Specialist</div>
+        <p class="exp-desc">Annotated and validated large-scale image datasets with 98% accuracy — the highest benchmark across all roles — directly supporting AI model training pipelines. Applied structured visual review techniques to identify labelling inconsistencies and maintain strict project quality standards.</p>
+        <div class="exp-highlights">
+          <span class="exp-highlight">98% Accuracy</span>
+          <span class="exp-highlight">AI Training Data</span>
+          <span class="exp-highlight">Image Annotation</span>
+          <span class="exp-highlight">Quality Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Mar – Nov 2022</div>
+        <div class="exp-company">Livingston Research</div>
+        <div class="exp-type">Freelance · Remote</div>
+      </div>
+      <div>
+        <div class="exp-role">Freelance Editor / Web Developer</div>
+        <p class="exp-desc">Reviewed and structured digital content for clarity, readability, and usability — improving readability metrics by ~20%. Applied careful observation and proofreading skills to resolve content quality issues and deliver web content optimised for accessibility.</p>
+        <div class="exp-highlights">
+          <span class="exp-highlight">20% Readability Gain</span>
+          <span class="exp-highlight">Content QA</span>
+          <span class="exp-highlight">Web Development</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-header reveal">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Tools & Platforms</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="tools-marquee-wrap">
+    <div class="tools-marquee">
+      <span class="tool-pill"><span class="tool-dot"></span>Midjourney</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Stable Diffusion</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Flux</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Grok Imagine</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Labelbox</span>
+      <span class="tool-pill"><span class="tool-dot"></span>CVAT</span>
+      <span class="tool-pill"><span class="tool-dot"></span>ChatGPT</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Claude</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Gemini</span>
+      <!-- duplicate for seamless loop -->
+      <span class="tool-pill"><span class="tool-dot"></span>Midjourney</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Stable Diffusion</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Flux</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Grok Imagine</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Labelbox</span>
+      <span class="tool-pill"><span class="tool-dot"></span>CVAT</span>
+      <span class="tool-pill"><span class="tool-dot"></span>ChatGPT</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Claude</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Gemini</span>
+    </div>
+  </div>
+
+  <div class="tools-marquee-wrap">
+    <div class="tools-marquee tools-marquee-2">
+      <span class="tool-pill"><span class="tool-dot"></span>Google Workspace</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Canva</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Prompt Engineering</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Image Generation</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Visual QA</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Content Moderation</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Data Annotation</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Nano Banana</span>
+      <!-- duplicate -->
+      <span class="tool-pill"><span class="tool-dot"></span>Google Workspace</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Canva</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Prompt Engineering</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Image Generation</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Visual QA</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Content Moderation</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Data Annotation</span>
+      <span class="tool-pill"><span class="tool-dot"></span>Nano Banana</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Education & Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-year">2024</div>
+      <div class="edu-degree">BSc Information Technology</div>
+      <div class="edu-institution">BlueCrest University</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">2017</div>
+      <div class="edu-degree">BA English & Linguistics</div>
+      <div class="edu-institution">University of Ghana</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">2023</div>
+      <div class="edu-degree">Google IT Support Certificate</div>
+      <div class="edu-institution">Google</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">2023</div>
+      <div class="edu-degree">Software Engineering Program</div>
+      <div class="edu-institution">ALX Africa</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="contact-label">Open to Opportunities</p>
+  <h2 class="contact-headline">Let's build something<br/>worth seeing.</h2>
+  <p class="contact-sub">Image Specialist · AI Visual Data Quality · Remote · Available Now</p>
+  <div class="contact-links">
+    <a href="mailto:iceromeo35@gmail.com" class="contact-link">📧 iceromeo35@gmail.com</a>
+    <a href="tel:+233549070430" class="contact-link">📞 +233 549 070 430</a>
+    <a href="https://linkedin.com/in/romeo-aduful" target="_blank" class="contact-link">💼 LinkedIn Profile</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Romeo Bradford Aduful</p>
+  <p>Image Specialist · AI Data Quality · Accra, Ghana</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
